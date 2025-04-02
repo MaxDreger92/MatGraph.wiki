@@ -11,7 +11,7 @@ This is the main server handling the data management. Uses the django python fra
 
 1. Install docker
 2. Clone MatGraph repository
-3. Switch to branch 'origin/docker'
+3. Switch to branch 'origin/enhancement/docker'
 4. Build and run docker containers using
 ```shell
 docker compose up -d --build
