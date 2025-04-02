@@ -1,0 +1,64 @@
+# MatGraph
+
+This is the main server handling the data management. Uses the django python framework to build the Web API.
+
+### Security Groups
+
+- 80/443 (http/https)
+- 7008 (Neo4j)
+
+### Setup
+
+1. Install docker
+2. Clone MatGraph repository
+3. Switch to branch 'origin/docker'
+4. Build and run docker containers using
+```shell
+docker compose up -d --build
+```
+
+# Neo4j
+
+This is the server running the Neo4j graph database
+
+### Security Groups
+
+- 7008
+
+### Setup
+
+1. Add repository
+
+```shell
+wget -O - https://debian.neo4j.com/neotechnology.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/neotechnology.gpg
+echo 'deb [signed-by=/etc/apt/keyrings/neotechnology.gpg] https://debian.neo4j.com stable latest' | sudo tee -a /etc/apt/sources.list.d/neo4j.list
+sudo apt-get update
+```
+Note: On Ubuntu make sure `universe` repository is enabled
+```shell
+sudo add-apt-repository universe
+```
+
+2. Get available versions
+```shell
+apt list -a neo4j
+```
+
+3. Install Neo4j community
+```shell
+sudo apt-get install neo4j=1:2025.03.0
+```
+
+4. Install APOC plugin
+
+APOC is packaged with Neo4j and can be found in the `$NEO4J_HOME/labs` directory.
+
+APOC can be installed by moving the APOC jar file from the `$NEO4J_HOME/labs` directory to the `$NEO4J_HOME/plugins` directory and restarting Neo4j.
+
+5. Enable starting the service on system start
+
+```shell
+sudo systemctl enable neo4j
+```
+
+# File Server
