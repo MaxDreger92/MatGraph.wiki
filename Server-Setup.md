@@ -83,6 +83,12 @@ cd mgfiles
 ```shell
 docker compose up -d --build
 ```
+5. Initialize db and migrations
+```shell
+docker compose run --rm fileserver flask db init
+docker compose run --rm fileserver flask db migrate -m "Initial migration"
+docker compose run --rm fileserver flask db upgrade
+```
 
 # Docker & Docker Compose Installation
 To install docker and docker-compose on ubuntu:
